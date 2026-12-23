@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Diagnostics\ConnectionsProbe;
 use App\Services\Report\LkUsersReport;
+use App\Support\Facades\Settings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -38,8 +39,11 @@ class LkUsersReportController extends Controller
                 'to'   => $today->toDateString(),
 
                 // Ссылки на карточку клиента в ЛК и в Битрикс24 (открываются из таблицы).
-                'lkUrl'  => rtrim(config('backoffice.base_url'), '/') . '/manager/clients/',
-                'b24Url' => rtrim((string) config('bitrix.portal_url'), '/') . '/crm/contact/details/',
+                'lkUrl'  => rtrim((string) Settings::get('backoffice.base_url'), '/') . '/manager/clients/',
+                'b24Url' => rtrim((string) Settings::get('bitrix.portal_url'), '/') . '/crm/contact/details/',
+
+                // Есть ли у текущего пользователя доступ к странице настроек.
+                'isAdmin' => (bool) auth()->user()?->is_admin,
             ],
         ]);
     }

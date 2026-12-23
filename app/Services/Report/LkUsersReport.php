@@ -4,6 +4,7 @@ namespace App\Services\Report;
 
 use App\Services\BackOffice\BackOfficeClient;
 use App\Services\Bitrix\BitrixClient;
+use App\Support\Facades\Settings;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\Pool;
 use Illuminate\Support\Facades\Cache;
@@ -202,12 +203,12 @@ class LkUsersReport
 
         $result = [];
         $failed = 0;
-        $base = rtrim(config('backoffice.base_url'), '/') . config('backoffice.prefix');
+        $base = rtrim((string) Settings::get('backoffice.base_url'), '/') . config('backoffice.prefix');
 
         foreach (array_chunk($ids, max(1, config('report.concurrency'))) as $chunk) {
             $responses = Http::pool(fn (Pool $pool) => array_map(
                 fn ($id) => $pool->as((string) $id)
-                    ->withBasicAuth((string) config('backoffice.client_id'), (string) config('backoffice.token'))
+                    ->withBasicAuth((string) Settings::get('backoffice.client_id'), (string) Settings::get('backoffice.token'))
                     ->acceptJson()
                     ->timeout(config('backoffice.timeout'))
                     ->get("{$base}/users/{$id}"),
