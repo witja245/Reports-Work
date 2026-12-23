@@ -6,29 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Проверка соединения — Отчёты</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#22313f;font:14px Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid #dce3e9;padding:16px 28px;display:flex;align-items:center;gap:12px}
+*{box-sizing:border-box}body{margin:0;background:#200f27;color:#fff;font:14px Arial,sans-serif}
+header{background:#2e153a;border-bottom:1px solid #3b2e42;padding:16px 28px;display:flex;align-items:center;gap:12px}
 header b{font-size:19px}
-.tag{background:#edf1f5;border-radius:4px;padding:5px 8px;color:#526373;font-size:12px}
+.tag{background:#3b2e42;border-radius:4px;padding:5px 8px;color:#cd2071;font-size:12px}
 main{max-width:1100px;margin:auto;padding:24px}
 h1{font-size:24px;margin:0 0 6px}
-.muted{color:#697a89;font-size:12px}
-.card{background:#fff;border:1px solid #dce3e9;border-radius:8px;padding:16px 18px;margin:14px 0}
+.muted{color:#8d8d9f;font-size:12px}
+.card{background:#2e153a;border:1px solid #3b2e42;border-radius:8px;padding:16px 18px;margin:14px 0}
 .card .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .badge{font-weight:bold;border-radius:4px;padding:4px 10px;font-size:12px;color:#fff}
 .ok{background:#1b9e4b}
 .err{background:#d64545}
 .title{font-weight:bold;font-size:15px}
-.path{color:#697a89;font-size:12px;font-family:Consolas,monospace}
+.path{color:#8d8d9f;font-size:12px;font-family:Consolas,monospace}
 .row{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
-.k{color:#516173}
-.errmsg{color:#b02a2a;margin:6px 0}
-.keys{color:#526373;line-height:1.7;word-break:break-all}
-a{color:#1c5da8}
+.k{color:#b9a8c4}
+.errmsg{color:#ff9c9c;margin:6px 0}
+.keys{color:#c6b6d4;line-height:1.7;word-break:break-all}
+a{color:#cd2071}
 </style>
 </head>
 <body>
-<header><b>КИТ Финанс · Отчёты</b><span class="tag">Диагностика соединений</span><form method="POST" action="{{ route('logout') }}" style="margin-left:auto">@csrf<button type="submit" style="font:inherit;border:1px solid #cbd6e0;border-radius:5px;padding:6px 12px;background:#fff;color:#526373;cursor:pointer">Выйти</button></form></header>
+<header><b>КИТ Финанс · Отчёты</b><span class="tag">Диагностика соединений</span><form method="POST" action="{{ route('logout') }}" style="margin-left:auto">@csrf<button type="submit" style="font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:6px 12px;background:#2e153a;color:#fff;cursor:pointer">Выйти</button></form></header>
 <main>
 <h1>Проверка соединения</h1>
 <p class="muted">Проверено: {{ $checked }} · обновите страницу, чтобы повторить проверку.</p>
