@@ -50,7 +50,7 @@ a{color:#cd2071}
         @endif
 
         <label>{{ $meta['label'] }}
-            <input type="{{ $meta['type'] }}" name="{{ $key }}" value="{{ $values[$key] }}" autocomplete="off">
+            <input type="{{ $meta['type'] }}" name="{{ str_replace('.', '_', $key) }}" value="{{ $values[$key] }}" autocomplete="off">
             @if ($env[$key] !== '' && $values[$key] === '')
                 <span class="hint">Сейчас действует значение из .env.</span>
             @endif

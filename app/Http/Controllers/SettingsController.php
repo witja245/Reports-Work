@@ -48,7 +48,7 @@ class SettingsController extends Controller
     public function update(Request $request): RedirectResponse
     {
         foreach (array_keys($this->fields()) as $key) {
-            $value = trim((string) $request->input($key));
+            $value = trim((string) $request->input($this->fieldName($key)));
 
             if ($value === '') {
                 Settings::forget($key);
@@ -58,5 +58,15 @@ class SettingsController extends Controller
         }
 
         return redirect()->route('settings.edit')->with('status', 'Настройки сохранены.');
+    }
+
+    /**
+     * Имя поля формы для ключа настройки.
+     * Точки в name формы PHP превращает в подчёркивания, а Laravel трактует
+     * их как вложенный массив — поэтому ключи с точкой напрямую не работают.
+     */
+    private function fieldName(string $key): string
+    {
+        return str_replace('.', '_', $key);
     }
 }
