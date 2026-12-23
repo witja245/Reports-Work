@@ -48,13 +48,9 @@ class LkUsersReportController extends Controller
      * Страница диагностики соединений с ЛК и Битрикс24.
      *
      * Проверяет доступ к каждому эндпоинту ЛК и вебхук Битрикс24.
-     * ВНИМАНИЕ: ниже временный dd() для отладки — выводит дамп вместо страницы.
      */
     public function probe(ConnectionsProbe $probe): View
     {
-        // Временная отладка: вывести результат проверки соединений в виде дампа.
-        dd($probe->lk(), $probe->bitrix());
-
         return view('reports.probe', [
             // Результаты по эндпоинтам ЛК (users, claims, contracts, тесты, utm).
             'lk'      => $probe->lk(),
