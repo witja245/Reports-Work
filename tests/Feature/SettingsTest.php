@@ -47,13 +47,13 @@ class SettingsTest extends TestCase
             ->assertSee('Настройки интеграций');
     }
 
-    /** Администратор сохраняет значения в БД. */
+    /** Администратор сохраняет значения в БД (имя поля формы — без точек). */
     public function test_admin_can_save_settings(): void
     {
         $this->actingAs($this->admin())
             ->post('/settings', [
-                'backoffice.base_url' => 'https://lk.example.com',
-                'backoffice.token'    => 'secret-token',
+                'backoffice_base_url' => 'https://lk.example.com',
+                'backoffice_token'    => 'secret-token',
             ])
             ->assertRedirect(route('settings.edit'));
 
@@ -67,7 +67,7 @@ class SettingsTest extends TestCase
         Setting::create(['key' => 'backoffice.token', 'value' => 'old']);
 
         $this->actingAs($this->admin())
-            ->post('/settings', ['backoffice.token' => ''])
+            ->post('/settings', ['backoffice_token' => ''])
             ->assertRedirect(route('settings.edit'));
 
         $this->assertDatabaseMissing('settings', ['key' => 'backoffice.token']);
