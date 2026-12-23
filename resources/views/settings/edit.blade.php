@@ -19,7 +19,14 @@ label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c6b6d4;ma
 input{font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:9px 10px;background:#200f27;color:#fff}
 input:focus{outline:none;border-color:#cd2071}
 .hint{color:#8d8d9f;font-size:11px}
-.show{display:flex;align-items:center;gap:6px;font-size:12px;color:#c6b6d4;margin-top:6px;cursor:pointer}
+.field{position:relative;display:block}
+.field input{width:100%;padding-right:38px}
+.eye{position:absolute;top:50%;right:8px;transform:translateY(-50%);background:transparent;border:0;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#8d8d9f}
+.eye:hover{color:#cd2071;background:transparent}
+.eye svg{width:18px;height:18px;stroke:currentColor;fill:none;display:block}
+.eye .eye-off{display:none}
+.eye.revealed .eye-on{display:none}
+.eye.revealed .eye-off{display:block}
 button{font:inherit;border:0;border-radius:5px;padding:11px 18px;background:#cd2071;color:#fff;font-weight:bold;cursor:pointer}
 button:hover{background:#94005f}
 .flash{background:#1f3324;border:1px solid #2f7a43;color:#7fd69a;border-radius:5px;padding:10px 12px;margin:14px 0}
@@ -50,7 +57,17 @@ a{color:#cd2071}
         @endif
 
         <label>{{ $meta['label'] }}
-            <input type="{{ $meta['type'] }}" name="{{ str_replace('.', '_', $key) }}" value="{{ $values[$key] }}" autocomplete="off">
+            @if ($meta['type'] === 'password')
+                <span class="field">
+                    <input type="password" name="{{ str_replace('.', '_', $key) }}" value="{{ $values[$key] }}" autocomplete="off">
+                    <button type="button" class="eye" onclick="toggleEye(this)" aria-label="Показать/скрыть значение">
+                        <svg class="eye-on" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                </span>
+            @else
+                <input type="text" name="{{ str_replace('.', '_', $key) }}" value="{{ $values[$key] }}" autocomplete="off">
+            @endif
             @if ($env[$key] !== '' && $values[$key] === '')
                 <span class="hint">Сейчас действует значение из .env.</span>
             @endif
@@ -58,10 +75,9 @@ a{color:#cd2071}
     @endforeach
     </div>
 
-    <label class="show"><input type="checkbox" onclick="document.querySelectorAll('input[type=password]').forEach(i=>i.type=this.checked?'text':'password')"> показать скрытые значения</label>
-
     <button type="submit">Сохранить</button>
 </form>
+<script>function toggleEye(btn){const i=btn.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';btn.classList.toggle('revealed',show)}</script>
 </main>
 </body>
 </html>

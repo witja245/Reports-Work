@@ -20,6 +20,14 @@ button{font:inherit;width:100%;margin-top:12px;border:0;border-radius:7px;paddin
 button:hover{background:#94005f}
 .errmsg{background:#3a1f1f;border:1px solid #7a2f2f;color:#ff9c9c;border-radius:7px;padding:10px 12px;margin-bottom:8px;font-size:13px}
 .foot{margin-top:22px;text-align:center;color:#8d8d9f;font-size:11px}
+.field{position:relative;display:block}
+.field input{width:100%;padding-right:40px}
+.eye{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:auto;margin-top:0;background:transparent;border:0;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#8d8d9f}
+.eye:hover{color:#cd2071;background:transparent}
+.eye svg{width:18px;height:18px;stroke:currentColor;fill:none;display:block}
+.eye .eye-off{display:none}
+.eye.revealed .eye-on{display:none}
+.eye.revealed .eye-off{display:block}
 </style>
 </head>
 <body>
@@ -36,10 +44,17 @@ button:hover{background:#94005f}
         <input type="email" name="email" value="{{ old('email') }}" required autofocus>
     </label>
     <label>Пароль
-        <input type="password" name="password" required>
+        <span class="field">
+            <input type="password" name="password" required>
+            <button type="button" class="eye" onclick="toggleEye(this)" aria-label="Показать/скрыть пароль">
+                <svg class="eye-on" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+        </span>
     </label>
     <button type="submit">Войти</button>
     <div class="foot">Доступ только для сотрудников</div>
 </form>
+<script>function toggleEye(btn){const i=btn.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';btn.classList.toggle('revealed',show)}</script>
 </body>
 </html>
