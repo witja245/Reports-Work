@@ -31,13 +31,14 @@ button{font:inherit;border:0;border-radius:5px;padding:11px 18px;background:#cd2
 button:hover{background:#94005f}
 .flash{background:#1f3324;border:1px solid #2f7a43;color:#7fd69a;border-radius:5px;padding:10px 12px;margin:14px 0}
 a{color:#cd2071}
-.back{display:inline-block;margin-bottom:14px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav a{color:#fff;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:6px}
+.nav a:hover{background:#3b2e42;color:#fff}
 </style>
 </head>
 <body>
-<header><b>КИТ Финанс · Отчёты</b><span class="tag">Настройки · только администратор</span><form method="POST" action="{{ route('logout') }}" style="margin-left:auto">@csrf<button type="submit" style="font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:6px 12px;background:#2e153a;color:#fff;cursor:pointer">Выйти</button></form></header>
+<header><b>КИТ Финанс · Отчёты</b><span class="tag">Настройки · только администратор</span><nav class="nav"><a href="{{ route('reports.lk-users') }}">← К отчёту</a></nav><form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" style="font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:6px 12px;background:#2e153a;color:#fff;cursor:pointer">Выйти</button></form></header>
 <main>
-<a class="back" href="{{ route('reports.lk-users') }}">← Вернуться к отчёту</a>
 <h1>Настройки интеграций</h1>
 <p>Ключи, токены и вебхук хранятся в базе данных. Значение в БД имеет приоритет над <code>.env</code>. Оставьте поле пустым, чтобы вернуться к значению из <code>.env</code>.</p>
 
