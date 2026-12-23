@@ -1,0 +1,47 @@
+# --- Логи ---
+*.log
+
+# --- Переменные окружения (содержат секреты: токены, пароли БД) ---
+.env
+.env.backup
+.env.production
+.env.local
+.env.staging
+
+# --- Локальная БД (sqlite) ---
+*.sqlite
+
+# --- Сессии OpenCode / OpenIDE (могут содержать токены и пути) ---
+.aiforopenide/
+
+# --- IDE и редакторы ---
+/.idea
+/.vscode
+/.cursor/
+/.zed
+/.nova
+/.codex
+.phpactor.json
+.DS_Store
+Thumbs.db
+
+# --- Зависимости и сборка фронтенда ---
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# --- Кеш и служебные файлы PHP/Laravel ---
+.phpunit.result.cache
+/.phpunit.cache
+/storage/*.key
+/storage/pail
+/auth.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+
+# --- Демо-прототип (не часть приложения; удалите строку, если нужно хранить) ---
+/1.html
