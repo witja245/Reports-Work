@@ -37,7 +37,7 @@ a{color:#087eb9}
   <div class="head">
     <span class="badge {{ $bitrix['ok'] ? 'ok' : 'err' }}">{{ $bitrix['ok'] ? 'OK' : 'ОШИБКА' }}</span>
     <span class="title">Битрикс24</span>
-    <span class="path">{{ config('bitrix.portal_url', 'портал не задан') }}</span>
+    <span class="path">{{ \App\Support\Facades\Settings::get('bitrix.portal_url') ?: 'портал не задан' }}</span>
   </div>
   <div class="{{ $bitrix['ok'] ? 'k' : 'errmsg' }}">{{ $bitrix['message'] }}</div>
 </div>

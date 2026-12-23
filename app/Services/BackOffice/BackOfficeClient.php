@@ -2,6 +2,7 @@
 
 namespace App\Services\BackOffice;
 
+use App\Support\Facades\Settings;
 use Generator;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
@@ -39,10 +40,10 @@ class BackOfficeClient
 
     public function get(string $path, array $query = []): array
     {
-        $url = rtrim(config('backoffice.base_url'), '/') . config('backoffice.prefix') . $path;
+        $url = rtrim((string) Settings::get('backoffice.base_url'), '/') . config('backoffice.prefix') . $path;
 
         try {
-            $response = Http::withBasicAuth((string) config('backoffice.client_id'), (string) config('backoffice.token'))
+            $response = Http::withBasicAuth((string) Settings::get('backoffice.client_id'), (string) Settings::get('backoffice.token'))
                 ->acceptJson()
                 ->timeout(config('backoffice.timeout'))
                 ->retry(3, 500, fn ($e) => $e instanceof ConnectionException

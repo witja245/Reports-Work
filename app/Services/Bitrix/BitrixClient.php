@@ -2,6 +2,7 @@
 
 namespace App\Services\Bitrix;
 
+use App\Support\Facades\Settings;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -9,7 +10,7 @@ class BitrixClient
 {
     public function call(string $method, array $params = []): array
     {
-        $webhook = config('bitrix.webhook');
+        $webhook = Settings::get('bitrix.webhook');
         if (!$webhook) {
             throw new RuntimeException('Не задан BITRIX_WEBHOOK');
         }
@@ -63,6 +64,37 @@ class BitrixClient
         }
 
         return $map;
+    }
+
+    /**
+     * Текущий сотрудник по токену открытия приложения (AUTH_ID).
+     *
+     * Используется для SSO: локальное приложение Битрикс24 передаёт AUTH_ID,
+     * по нему определяем, какой сотрудник открыл приложение.
+     *
+     * @param string $authId       AUTH_ID из POST-запроса Битрикс24
+     * @param string $restEndpoint база REST (SERVER_ENDPOINT или https://{DOMAIN}/rest/)
+     */
+    public function currentUser(string $authId, string $restEndpoint): array
+    {
+        $url = rtrim($restEndpoint, '/') . '/user.current.json';
+
+        try {
+            $response = Http::timeout(config('bitrix.timeout'))
+                ->acceptJson()
+                ->get($url, ['auth' => $authId]);
+        } catch (\Throwable) {
+            throw new RuntimeException('Битрикс24 (user.current): нет соединения');
+        }
+
+        $data = $response->json();
+
+        if ($response->failed() || !is_array($data) || isset($data['error'])) {
+            $message = $data['error_description'] ?? $data['error'] ?? ('HTTP ' . $response->status());
+            throw new RuntimeException("Битрикс24 (user.current): {$message}");
+        }
+
+        return $data['result'] ?? [];
     }
 
     /** @return array<int,string> [id сотрудника => ФИО] */

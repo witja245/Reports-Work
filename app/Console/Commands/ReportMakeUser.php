@@ -12,7 +12,7 @@ use Illuminate\Console\Command;
  */
 class ReportMakeUser extends Command
 {
-    protected $signature = 'report:make-user {email} {--name=Отчёт} {--password=}';
+    protected $signature = 'report:make-user {email} {--name=Отчёт} {--password=} {--admin : дать права администратора}';
 
     protected $description = 'Создать (или обновить пароль) пользователя для входа в отчёты';
 
@@ -32,12 +32,19 @@ class ReportMakeUser extends Command
 
         // updateOrCreate: найден по email — обновит, не найден — создаст.
         // Поле password имеет каст 'hashed', поэтому хешируется автоматически.
-        User::updateOrCreate(
+        $user = User::updateOrCreate(
             ['email' => $email],
             ['name' => $name, 'password' => $password],
         );
 
-        $this->info("Пользователь {$email} готов. Вход по почте и паролю.");
+        // --admin повышает до администратора (без флага статус не сбрасывается).
+        if ($this->option('admin')) {
+            $user->forceFill(['is_admin' => true])->save();
+        }
+
+        $role = $user->is_admin ? ' (администратор)' : '';
+
+        $this->info("Пользователь {$email} готов{$role}. Вход по почте и паролю.");
 
         return self::SUCCESS;
     }

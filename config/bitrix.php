@@ -14,4 +14,12 @@ return [
         'temporary' => env('BITRIX_FIELD_TEMPORARY'),                   // UF_* с ID сотрудника
         'consent'   => env('BITRIX_FIELD_CONSENT'),                     // UF_* да/нет
     ],
+
+    // Локальное приложение Битрикс24 (SSO-вход).
+    // Если значения не заданы, эталон APPLICATION_TOKEN доверяется первому запросу
+    // и сохраняется в таблицу bitrix_app_tokens (ключ — member_id).
+    'app' => [
+        'member_id' => env('BITRIX_APP_MEMBER_ID'), // жёсткая привязка к конкретному порталу
+        'token'     => env('BITRIX_APP_TOKEN'),     // фиксированный эталон APPLICATION_TOKEN
+    ],
 ];
