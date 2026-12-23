@@ -5,9 +5,11 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
-// Корневая страница (заглушка из стандартного скелета Laravel).
+// Корневая страница: авторизованных — сразу в отчёт, остальных — на вход.
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('reports.lk-users')
+        : redirect()->route('login');
 });
 
 // Вход и выход. Имя 'login' обязательно: на него редиректит middleware auth.
