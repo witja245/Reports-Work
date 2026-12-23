@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:#200f27;color:#fff;font:14px Arial,sans-serif}
 header{background:#2e153a;border-bottom:1px solid #3b2e42;padding:16px 28px;display:flex;align-items:center;gap:12px}
 header b{font-size:19px}
-.tag{background:#3b2e42;border-radius:4px;padding:5px 8px;color:#cd2071;font-size:12px}
+.tag{background:#cd2071;border-radius:20px;padding:6px 14px;color:#fff;font-size:13px;font-weight:600}
 main{max-width:720px;margin:auto;padding:24px}
 h1{font-size:24px;margin:0 0 6px}
 p{margin:6px 0;color:#b9a8c4}
