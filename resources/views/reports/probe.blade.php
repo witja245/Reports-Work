@@ -25,10 +25,13 @@ h1{font-size:24px;margin:0 0 6px}
 .errmsg{color:#ff9c9c;margin:6px 0}
 .keys{color:#c6b6d4;line-height:1.7;word-break:break-all}
 a{color:#cd2071}
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav a{color:#fff;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:6px}
+.nav a:hover{background:#3b2e42;color:#fff}
 </style>
 </head>
 <body>
-<header><b>КИТ Финанс · Отчёты</b><span class="tag">Диагностика соединений</span><form method="POST" action="{{ route('logout') }}" style="margin-left:auto">@csrf<button type="submit" style="font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:6px 12px;background:#2e153a;color:#fff;cursor:pointer">Выйти</button></form></header>
+<header><b>КИТ Финанс · Отчёты</b><span class="tag">Диагностика соединений</span><nav class="nav"><a href="{{ route('reports.lk-users') }}">← К отчёту</a></nav><form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" style="font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:6px 12px;background:#2e153a;color:#fff;cursor:pointer">Выйти</button></form></header>
 <main>
 <h1>Проверка соединения</h1>
 <p class="muted">Проверено: {{ $checked }} · обновите страницу, чтобы повторить проверку.</p>
@@ -61,7 +64,6 @@ a{color:#cd2071}
 </div>
 @endforeach
 
-<p class="muted"><a href="{{ route('reports.lk-users') }}">← Вернуться к отчёту</a></p>
 </main>
 </body>
 </html>
