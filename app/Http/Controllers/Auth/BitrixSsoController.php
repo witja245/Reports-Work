@@ -34,7 +34,6 @@ class BitrixSsoController extends Controller
         $appToken = (string) $request->input('APPLICATION_TOKEN');
         $authId   = (string) $request->input('AUTH_ID');
         $domain   = (string) $request->input('DOMAIN');
-        $endpoint = (string) $request->input('SERVER_ENDPOINT');
 
         // Страницу открыли напрямую в браузере (не из Битрикс24) — обычный вход.
         if ($authId === '') {
@@ -45,7 +44,9 @@ class BitrixSsoController extends Controller
         $this->verifyApplicationToken($memberId, $appToken);
 
         // Определяем сотрудника, открывшего приложение.
-        $restEndpoint = $endpoint !== '' ? $endpoint : 'https://' . $domain . '/rest/';
+        // REST вызываем напрямую на портал (https://{DOMAIN}/rest/): присылаемый Битрикс24
+        // SERVER_ENDPOINT (oauth.bitrix24.tech) из сети сервера часто недоступен.
+        $restEndpoint = 'https://' . $domain . '/rest/';
         $b24 = $this->bitrix->currentUser($authId, $restEndpoint);
         $b24Id = (int) ($b24['ID'] ?? 0);
         if ($b24Id === 0) {
