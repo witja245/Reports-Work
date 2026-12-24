@@ -14,6 +14,6 @@ Route::middleware('auth')->prefix('reports/lk-users')->group(function () {
     Route::get('/', [LkUsersReportController::class, 'index'])->name('reports.lk-users');
     // Данные отчёта в JSON (забирает фронтенд).
     Route::get('/data', [LkUsersReportController::class, 'data'])->name('reports.lk-users.data');
-    // Страница диагностики соединений с ЛК и Битрикс24.
-    Route::get('/probe', [LkUsersReportController::class, 'probe'])->name('reports.lk-users.probe');
+    // Страница диагностики соединений с ЛК и Битрикс24 — только для администраторов.
+    Route::get('/probe', [LkUsersReportController::class, 'probe'])->middleware('admin')->name('reports.lk-users.probe');
 });
