@@ -83,8 +83,11 @@ class BitrixClient
             $response = Http::timeout(config('bitrix.timeout'))
                 ->acceptJson()
                 ->get($url, ['auth' => $authId]);
-        } catch (\Throwable) {
-            throw new RuntimeException('Битрикс24 (user.current): нет соединения');
+        } catch (\Throwable $e) {
+            // Не выводим токен: вырезаем AUTH_ID из текста ошибки, показываем только хост и причину.
+            $reason = str_replace($authId, '***', $e->getMessage());
+
+            throw new RuntimeException("Битрикс24 (user.current): нет соединения с {$restEndpoint} ({$reason})");
         }
 
         $data = $response->json();

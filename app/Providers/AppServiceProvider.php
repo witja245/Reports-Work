@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Services\Settings;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Глобальный HTTP-прокси для исходящих запросов (если задан APP_HTTP_PROXY).
+        if ($proxy = config('services.http_proxy')) {
+            Http::globalOptions(['proxy' => $proxy]);
+        }
     }
 }
