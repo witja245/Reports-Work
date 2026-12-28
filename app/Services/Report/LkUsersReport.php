@@ -10,8 +10,16 @@ use Illuminate\Http\Client\Pool;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
+/**
+ * Сборка отчёта по пользователям ЛК.
+ *
+ * Собирает пользователей за период из ЛК, обогащает данными Битрикс24
+ * (контакты, закрепления, исключение представителей компаний), UTM-метками,
+ * заявками ДБО/внебиржи и договорами. Результат кешируется в Cache.
+ */
 class LkUsersReport
 {
+    /** Предупреждения по неполным данным (попадают в ответ и отключают кеш). */
     private array $warnings = [];
 
     public function __construct(
@@ -74,8 +82,14 @@ class LkUsersReport
         return $report;
     }
 
+    /**
+     * Все пользователи ЛК, зарегистрированные за период (даты включительно).
+     *
+     * @return array<int,array> [id пользователя => данные из /users]
+     */
     private function users(CarbonImmutable $start, CarbonImmutable $end): array
     {
+        // Фильтр API по дате создания (на секунду шире периода, точная проверка — ниже).
         $filter = ['created_at' => [
             'gt' => $start->subSecond()->toIso8601String(),
             'lt' => $end->addSecond()->toIso8601String(),
@@ -106,7 +120,9 @@ class LkUsersReport
         ], ['claim_owner_type' => 'User']);
 
         foreach ($items as $claim) {
+            // Владелец заявки: user_id или owner_id при owner_type = User.
             $userId = (int) ($claim['user_id'] ?? (($claim['owner_type'] ?? '') === 'User' ? $claim['owner_id'] : 0));
+            // Заявки чужих/исключённых клиентов игнорируем.
             if (!isset($users[$userId])) {
                 continue;
             }
@@ -334,6 +350,7 @@ class LkUsersReport
         }
     }
 
+    /** Строка клиента для отчёта: данные ЛК + контакт Б24 + UTM-метки. */
     private function client(array $u, array $contact, array $names, array $referrer): array
     {
         $person = $u['person_info'] ?? [];
@@ -378,6 +395,7 @@ class LkUsersReport
         ];
     }
 
+    /** Значение поля контакта Б24 по логическому ключу (permanent/temporary/consent). */
     private function contactValue(array $contact, string $key): mixed
     {
         $field = config("bitrix.fields.{$key}");
@@ -385,6 +403,7 @@ class LkUsersReport
         return $field ? ($contact[$field] ?? null) : null;
     }
 
+    /** Берёт первое непустое значение из заявки по путям из config('report.claim.*'). */
     private function pick(array $claim, string $key): mixed
     {
         foreach (config("report.claim.{$key}", []) as $path) {
@@ -397,6 +416,7 @@ class LkUsersReport
         return '';
     }
 
+    /** Дата в формате Y-m-d (пустая строка, если значения нет). */
     private function date(mixed $value): string
     {
         if (!$value) {
@@ -412,6 +432,7 @@ class LkUsersReport
         }
     }
 
+    /** Телефон клиента в формате «+7 (999) 123-45-67». */
     private function phone(array $u): string
     {
         [$code, $number] = array_pad(explode(':', (string) ($u['main_phone_full_str'] ?? ''), 2), 2, null);

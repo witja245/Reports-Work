@@ -4,6 +4,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/*
+ * Таблицы кеша Laravel (cache, cache_locks).
+ * Используются при CACHE_STORE=database: кеш отчёта и настроек.
+ */
 return new class extends Migration
 {
     /**

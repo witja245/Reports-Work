@@ -4,6 +4,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/*
+ * Базовые таблицы Laravel: users (пользователи входа), password_reset_tokens, sessions.
+ * Доп. поля users (bitrix_id, is_admin) добавляются отдельными миграциями.
+ */
 return new class extends Migration
 {
     /**

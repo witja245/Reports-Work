@@ -78,6 +78,7 @@ a{color:#cd2071}
 
     <button type="submit">Сохранить</button>
 </form>
+{{-- Показать/скрыть значение поля пароля: переключает type у input и иконку --}}
 <script>function toggleEye(btn){const i=btn.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';btn.classList.toggle('revealed',show)}</script>
 </main>
 </body>
