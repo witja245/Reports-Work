@@ -36,11 +36,19 @@ class LkUsersReport
 
         $users = $this->users($start, $end);
         $ids = array_keys($users);
+
+        // Контакты Б24 по ID клиентов ЛК — нужны и для закреплений, и для отсева представителей.
+        $contacts = $ids ? $this->contacts($ids) : [];
+
+        // Исключаем представителей компаний: контакт не найден, но есть запись в смарт-процессе.
+        $users = $this->excludeRepresentatives($users, $contacts);
+        $ids = array_keys($users);
+
         $utm = $ids ? $this->utm($start) : [];
         $details = $ids ? $this->details($ids) : [];
         $passed = $ids ? $this->passedTests() : [];
         $contracts = $ids ? $this->contracts($start, $users) : [];
-        [$contacts, $names] = $this->bitrixData($ids);
+        $names = $ids ? $this->staffNames($contacts) : [];
 
         $clients = [];
         foreach ($users as $id => $user) {
@@ -255,30 +263,75 @@ class LkUsersReport
         return $map;
     }
 
-    private function bitrixData(array $ids): array
+    /**
+     * Контакты Б24 по ID клиентов ЛК (обёртка с обработкой ошибки).
+     *
+     * @return array<int,array> [id_lk => контакт]
+     */
+    private function contacts(array $ids): array
     {
-        if (!$ids) {
-            return [[], []];
-        }
-
-        $contacts = $names = [];
-
         try {
-            $contacts = $this->bitrix->contactsByLkIds($ids);
-
-            $staff = [];
-            foreach ($contacts as $contact) {
-                foreach (['permanent', 'temporary'] as $key) {
-                    $staff[] = (int) $this->contactValue($contact, $key);
-                }
-            }
-            $names = $this->bitrix->userNames($staff);
+            return $this->bitrix->contactsByLkIds($ids);
         } catch (\RuntimeException $e) {
             report($e);
-            $this->warnings[] = 'Данные Битрикс24 получены не полностью: ' . $e->getMessage();
+            $this->warnings[] = 'Данные Битрикс24 (контакты) получены не полностью: ' . $e->getMessage();
+
+            return [];
+        }
+    }
+
+    /**
+     * Исключение представителей компаний.
+     *
+     * Если у клиента нет контакта в Б24, дополнительно проверяем смарт-процесс:
+     * найдена запись с полем lk_field = id ЛК — значит это представитель, исключаем.
+     */
+    private function excludeRepresentatives(array $users, array $contacts): array
+    {
+        // Клиенты без контакта в Б24 — кандидаты на проверку.
+        $missing = array_values(array_diff(array_keys($users), array_keys($contacts)));
+        if (!$missing) {
+            return $users;
         }
 
-        return [$contacts, $names];
+        try {
+            $representatives = $this->bitrix->representativeIds($missing);
+        } catch (\RuntimeException $e) {
+            report($e);
+            $this->warnings[] = 'Проверка представителей компаний не выполнена: ' . $e->getMessage();
+
+            return $users;
+        }
+
+        foreach ($representatives as $id => $_) {
+            unset($users[$id]);
+        }
+
+        return $users;
+    }
+
+    /** ФИО сотрудников по полям закрепления в контактах. */
+    private function staffNames(array $contacts): array
+    {
+        $staff = [];
+        foreach ($contacts as $contact) {
+            foreach (['permanent', 'temporary'] as $key) {
+                $staff[] = (int) $this->contactValue($contact, $key);
+            }
+        }
+
+        if (!$staff) {
+            return [];
+        }
+
+        try {
+            return $this->bitrix->userNames($staff);
+        } catch (\RuntimeException $e) {
+            report($e);
+            $this->warnings[] = 'ФИО сотрудников не получены: ' . $e->getMessage();
+
+            return [];
+        }
     }
 
     private function client(array $u, array $contact, array $names, array $referrer): array
