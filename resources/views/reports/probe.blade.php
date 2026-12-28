@@ -36,6 +36,7 @@ a{color:#cd2071}
 <h1>Проверка соединения</h1>
 <p class="muted">Проверено: {{ $checked }} · обновите страницу, чтобы повторить проверку.</p>
 
+{{-- Результат проверки вебхука Битрикс24: доступность и текущий пользователь --}}
 <div class="card">
   <div class="head">
     <span class="badge {{ $bitrix['ok'] ? 'ok' : 'err' }}">{{ $bitrix['ok'] ? 'OK' : 'ОШИБКА' }}</span>
@@ -45,6 +46,7 @@ a{color:#cd2071}
   <div class="{{ $bitrix['ok'] ? 'k' : 'errmsg' }}">{{ $bitrix['message'] }}</div>
 </div>
 
+{{-- Результаты по эндпоинтам ЛК: статус, число записей, статусы заявок и ключи ответа --}}
 @foreach ($lk as $title => $r)
 <div class="card">
   <div class="head">

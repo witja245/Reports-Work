@@ -8,17 +8,17 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
+ * Фабрика тестовых пользователей (используется в тестах).
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
+    /** Закешированный хеш пароля по умолчанию (чтобы не хешировать его на каждого пользователя). */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * Значения по умолчанию для новой модели пользователя.
      *
      * @return array<string, mixed>
      */
@@ -28,14 +28,13 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            // Пароль по умолчанию — «password».
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
+    /** Состояние «email не подтверждён». */
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [

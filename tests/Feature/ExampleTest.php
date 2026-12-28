@@ -5,11 +5,12 @@ namespace Tests\Feature;
 // use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * Стандартный пример feature-теста Laravel.
+ */
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
+    /** Базовая проверка ответа приложения (пример). */
     public function test_the_application_returns_a_successful_response(): void
     {
         $response = $this->get('/');

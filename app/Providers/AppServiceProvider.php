@@ -9,7 +9,10 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Регистрация сервисов приложения.
+     *
+     * Settings регистрируется как singleton, чтобы кеш настроек жил
+     * в пределах одного запроса.
      */
     public function register(): void
     {
@@ -17,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Запуск приложения.
      */
     public function boot(): void
     {

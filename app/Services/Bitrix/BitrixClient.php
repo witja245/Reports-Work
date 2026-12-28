@@ -6,8 +6,19 @@ use App\Support\Facades\Settings;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
+/**
+ * Клиент REST API Битрикс24 через входящий вебхук.
+ *
+ * Вебхук берётся из Settings (БД → .env). Методы возвращают декодированный ответ,
+ * при ошибке бросают RuntimeException с текстом ошибки Битрикс24.
+ */
 class BitrixClient
 {
+    /**
+     * Вызов произвольного REST-метода Битрикс24 через вебхук.
+     *
+     * @throws RuntimeException если вебхук не задан, нет соединения или Б24 вернул ошибку
+     */
     public function call(string $method, array $params = []): array
     {
         $webhook = Settings::get('bitrix.webhook');

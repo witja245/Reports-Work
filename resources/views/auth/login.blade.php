@@ -55,6 +55,7 @@ button:hover{background:#94005f}
     <button type="submit">Войти</button>
     <div class="foot">Доступ только для сотрудников</div>
 </form>
+{{-- Показать/скрыть пароль: переключает type у поля ввода и иконку --}}
 <script>function toggleEye(btn){const i=btn.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';btn.classList.toggle('revealed',show)}</script>
 </body>
 </html>
