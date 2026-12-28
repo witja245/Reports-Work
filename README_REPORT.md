@@ -82,12 +82,12 @@
 | Заявки ДБО | GET /claims, kind=bo_origin |
 | Внебиржевые сделки | GET /claims, kind=bo_otc_transaction_deal |
 | Номер и дата ДБО | GET /contracts (broking) |
-| Тест Паи | GET /questionnaires/brief_results (share_zpif, am_share_zpif) |
+| Тест Паи | GET /questionnaires/brief_results (share_zpif) |
 | ID Б24, закрепления, согласие | Битрикс24: crm.contact.list по UF_USER_ID_LK, user.get |
 
 ## Проверьте эти допущения
 
-- «Тест Паи» = пройден тест share_zpif или am_share_zpif.
+- «Тест Паи» = пройден тест share_zpif.
 - «В работе» на главной = in_queue, in_process, elaboration, wait_for_sign.
 - Постоянное закрепление = ответственный за контакт.
 - Дата ДБО = signed_at договора. Если в заявке нет номера договора, берётся единственный
