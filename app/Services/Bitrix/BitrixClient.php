@@ -139,7 +139,13 @@ class BitrixClient
         }
 
         $entityTypeId = (int) config('bitrix.smart.entity_type_id');
-        $field = config('bitrix.smart.lk_field');
+        $field = (string) config('bitrix.smart.lk_field');
+
+        // Универсальный API crm.item.* ждёт имя пользовательского поля в camelCase
+        // (ufCrm39_...), а не внутренний вид UF_CRM_39_... — приводим на всякий случай.
+        if (str_starts_with($field, 'UF_CRM_')) {
+            $field = 'ufCrm' . substr($field, 7);
+        }
 
         $found = [];
 
