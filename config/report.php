@@ -36,7 +36,7 @@ return [
     'in_work' => ['in_queue', 'in_process', 'elaboration', 'wait_for_sign'],
 
     // «Тест Паи»: какие тесты из /questionnaires/brief_results учитывать
-    'test_kinds' => ['share_zpif', 'am_share_zpif'],
+    'test_kinds' => ['share_zpif'],
 
     // utm_partner и utm_content есть только в GET /users/{id}
     'user_details' => (bool) env('REPORT_USER_DETAILS', true),

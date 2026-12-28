@@ -107,7 +107,7 @@ ID клиента ЛК и ID клиента Б24 открывают карточ
 3. `excludeRepresentatives($users, $contacts)` — исключение представителей компаний (см. ниже).
 4. `utm($start)` — `GET /utm/referrers` (метки); `details($ids)` — `GET /users/{id}` (там есть
    `utm_partner`, `utm_content`); источники склеиваются: `details + utm`.
-5. `passedTests()` — `GET /questionnaires/brief_results` (kind `share_zpif` / `am_share_zpif`).
+5. `passedTests()` — `GET /questionnaires/brief_results` (kind `share_zpif`).
 6. `contracts($start, $users)` — `GET /contracts` (kind `broking`).
 7. `staffNames($contacts)` — ФИО сотрудников по `user.get`.
 8. `claims('dbo'|'otc', ...)` — `GET /claims` (kind `bo_origin` / `bo_otc_transaction_deal`).
