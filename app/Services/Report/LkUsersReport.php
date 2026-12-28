@@ -140,10 +140,12 @@ class LkUsersReport
                 'contractDate' => $this->date($contract['signed_at'] ?? null),
             ];
 
+            // ID заявки в ЛК — по нему строится ссылка на заявку (вкладки ДБО и внебиржа).
+            $row['claim'] = $this->pick($claim, 'id');
+
             if ($type === 'dbo') {
                 $row['dept'] = (string) $this->pick($claim, 'dept');
             } else {
-                $row['claim'] = $this->pick($claim, 'id');
                 foreach (['paper', 'isin', 'qty', 'price', 'currency'] as $field) {
                     $row[$field] = $this->pick($claim, $field);
                 }

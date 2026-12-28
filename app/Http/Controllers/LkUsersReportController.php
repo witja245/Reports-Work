@@ -38,9 +38,10 @@ class LkUsersReportController extends Controller
                 'from' => $today->copy()->startOfMonth()->toDateString(),
                 'to'   => $today->toDateString(),
 
-                // Ссылки на карточку клиента в ЛК и в Битрикс24 (открываются из таблицы).
-                'lkUrl'  => rtrim((string) Settings::get('backoffice.base_url'), '/') . '/manager/clients/',
-                'b24Url' => rtrim((string) Settings::get('bitrix.portal_url'), '/') . '/crm/contact/details/',
+                // Ссылки на карточки: клиент в ЛК, заявка в ЛК, контакт в Битрикс24.
+                'lkUrl'    => rtrim((string) Settings::get('backoffice.base_url'), '/') . '/manager/clients/',
+                'claimUrl' => rtrim((string) Settings::get('backoffice.base_url'), '/') . '/manager/claims/',
+                'b24Url'   => rtrim((string) Settings::get('bitrix.portal_url'), '/') . '/crm/contact/details/',
 
                 // Есть ли у текущего пользователя доступ к странице настроек.
                 'isAdmin' => (bool) auth()->user()?->is_admin,
