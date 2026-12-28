@@ -21,7 +21,8 @@ return [
     // такого клиента исключаем из отчёта.
     'smart' => [
         'entity_type_id' => (int) env('BITRIX_SMART_ENTITY_TYPE_ID', 1046),
-        'lk_field'       => env('BITRIX_SMART_LK_FIELD', 'UF_CRM_39_1751958760263'),
+        // В универсальном API crm.item.* поле называется в camelCase: ufCrm39_...
+        'lk_field'       => env('BITRIX_SMART_LK_FIELD', 'ufCrm39_1751958760263'),
     ],
 
     // Локальное приложение Битрикс24 (SSO-вход).
