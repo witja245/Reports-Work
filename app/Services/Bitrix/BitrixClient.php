@@ -114,4 +114,46 @@ class BitrixClient
 
         return $names;
     }
+
+    /**
+     * Представители компаний: клиенты ЛК, у которых нет контакта в Б24,
+     * но есть запись в смарт-процессе (entityTypeId), где поле lk_field равно id клиента ЛК.
+     *
+     * @return array<int,true> [id_lk => true]
+     */
+    public function representativeIds(array $lkIds): array
+    {
+        if (!$lkIds) {
+            return [];
+        }
+
+        $entityTypeId = (int) config('bitrix.smart.entity_type_id');
+        $field = config('bitrix.smart.lk_field');
+
+        $found = [];
+
+        // По 50 ID в запросе, с постраничной догрузкой (start/next).
+        foreach (array_chunk(array_values(array_unique($lkIds)), 50) as $chunk) {
+            $start = 0;
+            do {
+                $data = $this->call('crm.item.list', [
+                    'entityTypeId' => $entityTypeId,
+                    'filter'       => ['@' . $field => $chunk],
+                    'select'       => ['id', $field],
+                    'start'        => $start,
+                ]);
+
+                foreach ($data['result']['items'] ?? [] as $item) {
+                    $lkId = (int) ($item[$field] ?? 0);
+                    if ($lkId) {
+                        $found[$lkId] = true;
+                    }
+                }
+
+                $start = $data['next'] ?? null;
+            } while ($start !== null);
+        }
+
+        return $found;
+    }
 }
