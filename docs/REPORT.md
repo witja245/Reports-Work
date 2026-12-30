@@ -27,10 +27,14 @@ app/Services/BackOffice/BackOfficeClient.php       — клиент API ЛК
 app/Services/Bitrix/BitrixClient.php               — клиент вебхука Битрикс24
 app/Services/Diagnostics/ConnectionsProbe.php      — проверка соединений
 app/Services/Settings.php + app/Support/Facades/Settings.php — настройки из БД
-resources/views/reports/lk_users.blade.php         — отчёт (вёрстка + JS)
+resources/views/layouts/header.blade.php           — общий шаблон шапки (head, стили, меню)
+resources/views/layouts/footer.blade.php           — общий шаблон подвала (скрипты, закрытие main)
+resources/views/reports/lk_users.blade.php         — отчёт (разметка)
 resources/views/reports/probe.blade.php            — страница диагностики
 resources/views/auth/login.blade.php               — форма входа
 resources/views/settings/edit.blade.php            — форма настроек
+public/css/{layout,report,probe,settings,login}.css — стили страниц
+public/js/{report,toggle-password}.js              — клиентские скрипты
 config/report.php, config/bitrix.php, config/backoffice.php
 ```
 
@@ -66,7 +70,8 @@ config/report.php, config/bitrix.php, config/backoffice.php
 
 ## Страница отчёта (фронтенд)
 
-Всё в `resources/views/reports/lk_users.blade.php` (вёрстка + JS, без сборки фронтенда).
+Разметка — `resources/views/reports/lk_users.blade.php`, стили — `public/css/layout.css` + `public/css/report.css`,
+логика — `public/js/report.js` (конфиг передаётся JSON-блоком `#report-config`). Сборка фронтенда (npm/vite) не нужна.
 
 **Параметры формирования отчета** (верхний блок, одна строка):
 - даты «Регистрация с / по»;
