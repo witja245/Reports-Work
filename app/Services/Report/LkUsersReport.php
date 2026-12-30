@@ -146,7 +146,7 @@ class LkUsersReport
             if ($type === 'dbo') {
                 $row['dept'] = (string) $this->pick($claim, 'dept');
             } else {
-                foreach (['paper', 'isin', 'qty', 'price', 'currency'] as $field) {
+                foreach (['paper', 'isin', 'qty', 'price', 'price_deal', 'commission', 'currency'] as $field) {
                     $row[$field] = $this->pick($claim, $field);
                 }
                 $row['currency'] = mb_strtoupper((string) $row['currency']);
