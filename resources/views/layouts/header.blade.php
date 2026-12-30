@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'КИТ Финанс · Отчёты' }}</title>
-    <link rel="stylesheet" href="{{ asset('css/layout.css') }}?v={{ filemtime(public_path('css/layout.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     @foreach($css ?? [] as $file)
-        <link rel="stylesheet" href="{{ asset('css/' . $file) }}?v={{ filemtime(public_path('css/' . $file)) }}">
+        <link rel="stylesheet" href="{{ asset('css/' . $file) }}">
     @endforeach
 </head>
 <body>

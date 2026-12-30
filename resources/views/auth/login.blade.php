@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Вход — КИТ Финанс · Отчёты</title>
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}?v={{ filemtime(public_path('css/login.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
 <form class="card" method="POST" action="{{ route('login.store') }}">
@@ -32,6 +32,6 @@
     <button type="submit">Войти</button>
     <div class="foot">Доступ только для сотрудников</div>
 </form>
-<script src="{{ asset('js/toggle-password.js') }}?v={{ filemtime(public_path('js/toggle-password.js')) }}"></script>
+<script src="{{ asset('js/toggle-password.js') }}"></script>
 </body>
 </html>
