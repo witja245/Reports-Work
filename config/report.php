@@ -54,6 +54,8 @@ return [
         'isin'         => ['data.paper.isin_code', 'data.papers.0.isin_code'],
         'qty'          => ['data.count_and_price.count_piece', 'data.count_and_price.count_condition', 'data.papers.0.count_nrd_papers'],
         'price'        => ['data.count_and_price.price', 'data.count_and_price.price_percent', 'data.papers.0.deal_price'],
+        'price_deal'   => ['data.count_and_price.price_deal'],
+        'commission'   => ['data.count_and_price.commission'],
         'currency'     => ['data.count_and_price.currency', 'data.papers.0.currency_of_price'],
     ],
 ];
