@@ -1,0 +1,16 @@
+/* Стили страницы диагностики соединений с ЛК и Битрикс24. */
+main{max-width:1100px}
+h1{font-size:24px;margin:0 0 6px}
+.muted{color:#8d8d9f;font-size:12px}
+.card{background:#2e153a;border:1px solid #3b2e42;border-radius:8px;padding:16px 18px;margin:14px 0}
+.card .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-weight:bold;border-radius:4px;padding:4px 10px;font-size:12px;color:#fff}
+.ok{background:#1b9e4b}
+.err{background:#d64545}
+.title{font-weight:bold;font-size:15px}
+.path{color:#8d8d9f;font-size:12px;font-family:Consolas,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.k{color:#b9a8c4}
+.errmsg{color:#ff9c9c;margin:6px 0}
+.keys{color:#c6b6d4;line-height:1.7;word-break:break-all}
+a{color:#cd2071}

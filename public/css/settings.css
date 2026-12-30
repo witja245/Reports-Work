@@ -1,0 +1,22 @@
+/* Стили страницы настроек (ключи/токены/вебхук). */
+main{max-width:720px}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:6px 0;color:#b9a8c4}
+.card{background:#2e153a;border:1px solid #3b2e42;border-radius:8px;padding:18px;margin:16px 0}
+.card h2{font-size:15px;margin:0 0 14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c6b6d4;margin:12px 0}
+input{font:inherit;border:1px solid #3b2e42;border-radius:5px;padding:9px 10px;background:#200f27;color:#fff}
+input:focus{outline:none;border-color:#cd2071}
+.hint{color:#8d8d9f;font-size:11px}
+.field{position:relative;display:block}
+.field input{width:100%;padding-right:38px}
+.eye{position:absolute;top:50%;right:8px;transform:translateY(-50%);background:transparent;border:0;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#8d8d9f}
+.eye:hover{color:#cd2071;background:transparent}
+.eye svg{width:18px;height:18px;stroke:currentColor;fill:none;display:block}
+.eye .eye-off{display:none}
+.eye.revealed .eye-on{display:none}
+.eye.revealed .eye-off{display:block}
+button{font:inherit;border:0;border-radius:5px;padding:11px 18px;background:#cd2071;color:#fff;font-weight:bold;cursor:pointer}
+button:hover{background:#94005f}
+.flash{background:#1f3324;border:1px solid #2f7a43;color:#7fd69a;border-radius:5px;padding:10px 12px;margin:14px 0}
+a{color:#cd2071}
